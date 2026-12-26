@@ -23,7 +23,7 @@ let schedules=JSON.parse(localStorage.getItem('schedules')||'{}');let baselines=
 // migrate old 畫休 values
 Object.keys(schedules).forEach(k=>{if(schedules[k]==='畫休')schedules[k]='指定畫休'});
 const springDoublePay={'2026-02-15':'小年夜','2026-02-16':'除夕','2026-02-17':'初一','2026-02-18':'初二','2026-02-19':'初三'};
-const holidays={'2026-01-01':'元旦','2026-02-16':'春節連假','2026-02-17':'春節','2026-02-18':'春節連假','2026-02-19':'春節連假','2026-02-20':'春節連假','2026-02-27':'和平紀念日補假','2026-04-03':'兒童節補假','2026-04-06':'清明節補假','2026-05-01':'勞動節','2026-06-19':'端午節','2026-09-25':'中秋節','2026-09-28':'教師節','2026-10-09':'國慶日補假','2026-10-25':'光復節','2026-12-25':'行憲紀念日'};
+const holidays={'2026-01-01':'元旦','2026-02-16':'春節連假','2026-02-17':'春節','2026-02-18':'春節連假','2026-02-19':'春節連假','2026-02-20':'春節連假','2026-02-27':'和平紀念日補假','2026-04-03':'兒童節補假','2026-04-06':'清明節補假','2026-05-01':'勞動節','2026-06-19':'端午節','2026-09-25':'中秋節','2026-09-28':'教師節','2026-10-09':'國慶日補假','2026-10-25':'光復節','2026-12-25':'行憲紀念日','2027-01-01':'元旦'};
 function employees(){return cfg.employeesByStore[store.value]||[]}
 function init(){let y=document.getElementById('year');for(let i=2025;i<=2035;i++)y.add(new Option(i,i));y.value=new Date().getFullYear();let m=document.getElementById('month');for(let i=1;i<=12;i++)m.add(new Option(i+'月',i));m.value=new Date().getMonth()+1;refreshStores();store.onchange=render;render()}
 function refreshStores(){let old=store.value;store.innerHTML='';cfg.stores.forEach(x=>store.add(new Option(x,x)));if(cfg.stores.includes(old))store.value=old}
